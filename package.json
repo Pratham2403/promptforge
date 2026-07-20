@@ -1,0 +1,98 @@
+{
+  "name": "promptforge",
+  "displayName": "prompt-forge",
+  "description": "Extension allowing developers to have one markdown source for all prompt injection adapters with segmenting and tool detection automatically.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "markdown",
+        "filenamePatterns": [
+          "*.prompts.md"
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "PromptForge",
+      "properties": {
+        "promptforge.targets": {
+          "type": "object",
+          "default": {
+            "claude-code": {
+              "enabled": true,
+              "terminalNamePatterns": [
+                "claude",
+                "✳"
+              ]
+            },
+            "codex": {
+              "enabled": true,
+              "terminalNamePatterns": [
+                "codex"
+              ]
+            }
+          },
+          "description": "Per-target enable flag and the integrated-terminal name patterns used to detect it (case-insensitive substring match)."
+        },
+        "promptforge.autocomplete.maxResults": {
+          "type": "number",
+          "default": 24,
+          "minimum": 0,
+          "maximum": 500,
+          "description": "Maximum number of results shown by @ mention autocomplete."
+        },
+        "promptforge.injection.revealTerminal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Reveal/focus the target terminal when injecting a prompt section."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "node esbuild.tests.js",
+    "watch-tests": "node esbuild.tests.js --watch",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "test:unit": "npm run compile-tests && mocha \"out/test/unit/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/vscode": "^1.93.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "esbuild": "^0.28.1",
+    "eslint": "^10.5.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  },
+  "dependencies": {
+    "mdast-util-from-markdown": "^2.0.3",
+    "mdast-util-to-string": "^4.0.0",
+    "unist-util-visit": "^5.1.0"
+  }
+}

@@ -1,0 +1,9 @@
+out
+dist
+test/**/fixtures/
+.vscode
+node_modules
+.vscode-test/
+*.vsix
+docs
+CLAUDE.md
