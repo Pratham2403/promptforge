@@ -1,5 +1,8 @@
 # PromptForge
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.93.0-blue.svg)](https://code.visualstudio.com/)
+
 Author AI prompts as structured Markdown files — with live `@` file/folder autocomplete — and inject any section into whichever terminal-based AI coding tool (Claude Code, Codex CLI) is currently running, correctly formatted, with one click.
 
 ## Why
@@ -43,6 +46,20 @@ Settings apply live — no reload needed.
 - Injecting into Claude Code sends its documented clear-prompt shortcut (Ctrl+C) first so a repeat injection replaces rather than appends. That shortcut only clears when Claude is idle — if it's actively generating a response, the same keystroke interrupts it instead.
 - **Only saved `*.prompts.md` files are Prompt Documents — this is by design, not a bug.** An unsaved/untitled buffer (even with Markdown language mode and `.prompts.md`-shaped content) gets no CodeLens, completion, or diagnostics, and never will: an untitled buffer has no real filename to match against, so there's no reliable way to tell "this will become a `.prompts.md` file" apart from any other untitled Markdown scratch note. Save the file with a `.prompts.md` name first (e.g. `[name].prompts.md`) to activate PromptForge.
 
+## Privacy & Security
+
+- **No telemetry, no network calls.** PromptForge never phones home. All parsing, resolution, and injection happen entirely inside the extension host.
+- **Injection never executes anything.** Resolved prompt text is written to the target terminal's input as a paste — it is never run as a shell command and never auto-submitted. You always press Enter yourself.
+- See [SECURITY.md](SECURITY.md) for the responsible-disclosure process and more detail on the design decisions above.
+
+## Contributing
+
+Bug reports, feature requests, and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test, and the project's design principles.
+
+## License
+
+[MIT](LICENSE)
+
 ## Release Notes
 
-See CHANGELOG.md.
+See [CHANGELOG.md](CHANGELOG.md).

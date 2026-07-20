@@ -1,8 +1,28 @@
 {
   "name": "promptforge",
-  "displayName": "prompt-forge",
-  "description": "Extension allowing developers to have one markdown source for all prompt injection adapters with segmenting and tool detection automatically.",
+  "displayName": "PromptForge",
+  "description": "Author AI prompts as structured Markdown with live @ file/folder autocomplete, and inject any section into Claude Code or Codex CLI with one click.",
   "version": "0.0.1",
+  "license": "MIT",
+  "publisher": "Pratham2403",
+  "author": "Pratham2403",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Pratham2403/promptforge"
+  },
+  "bugs": {
+    "url": "https://github.com/Pratham2403/promptforge/issues"
+  },
+  "homepage": "https://github.com/Pratham2403/promptforge#readme",
+  "keywords": [
+    "prompt",
+    "prompt engineering",
+    "claude code",
+    "codex",
+    "ai",
+    "markdown",
+    "terminal"
+  ],
   "engines": {
     "vscode": "^1.93.0"
   },

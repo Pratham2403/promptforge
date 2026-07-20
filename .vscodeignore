@@ -1,5 +1,6 @@
 .vscode/**
 .vscode-test/**
+.claude/**
 out/**
 node_modules/**
 src/**
@@ -7,9 +8,7 @@ src/**
 .yarnrc
 esbuild.js
 esbuild.tests.js
-vsc-extension-quickstart.md
 docs/**
-conversation.md
 CLAUDE.md
 package-lock.json
 *.vsix
